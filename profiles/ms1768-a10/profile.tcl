@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# MS1768 Arria 10 (Longs Peak / Catapult v3) hardware profile.
+set PROFILE_NAME ms1768-a10
+set PROFILE_ROLE primary
+set FPGA_VENDOR altera
+set FPGA_FAMILY "Arria 10"
+set FPGA_PART 10AXF40AA
+set FPGA_JTAG_IDCODE 0x02E060DD
+set TOOLCHAIN_NAME "Quartus Prime Pro"
+set TOOLCHAIN_VERSION "26.3.0"
+set PCIE_LINK_TARGET "Gen3 x4 (EP cap Gen3 x8, 256-bit @ 250 MHz Avalon-MM DMA)"
+set PCIE_TXS_ADDR_WIDTH 48
+set DDR4_CHANNELS 2
+set DDR4_RATE_MTPS 2133
+set DDR4_WIDTH_BITS 72
+set DDR4_REFCLK_MHZ 266.667

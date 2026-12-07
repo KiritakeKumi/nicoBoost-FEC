@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// FEC device ABI v1. Multi-byte values are little-endian byte arrays.
+`ifndef FEC_PROTOCOL_SVH
+`define FEC_PROTOCOL_SVH
+
+`define FEC_DESCRIPTOR_BYTES 128
+`define FEC_COMPLETION_BYTES 64
+`define FEC_DESCRIPTOR_MAGIC 32'h56463950
+`define FEC_PROTOCOL_VERSION 16'd1
+`define FEC_CSR_ABI_VERSION 16'd1
+`define FEC_CSR_ABI_VERSION_OFFSET 32'h00000000
+`define FEC_ADDRESS_ALIGNMENT 64
+`define FEC_MAX_BUFFER_BYTES 32'd16777216
+
+// Descriptor fields are byte offsets (all fields are byte-aligned).
+`define FEC_DESC_MAGIC_OFFSET       0
+`define FEC_DESC_VERSION_OFFSET     4
+`define FEC_DESC_OP_TYPE_OFFSET     6
+`define FEC_DESC_FLAGS_OFFSET       7
+`define FEC_DESC_COOKIE_OFFSET      8
+`define FEC_DESC_SRC_ADDR_OFFSET   16
+`define FEC_DESC_DST_ADDR_OFFSET   24
+`define FEC_DESC_SRC_LENGTH_OFFSET 32
+`define FEC_DESC_DST_LENGTH_OFFSET 36
+`define FEC_DESC_BG_OFFSET         40
+`define FEC_DESC_Z_OFFSET          41
+`define FEC_DESC_RV_OFFSET         43
+`define FEC_DESC_E_OFFSET          44
+`define FEC_DESC_NCB_OFFSET        48
+`define FEC_DESC_N_FILLER_OFFSET   52
+`define FEC_DESC_QM_OFFSET         54
+`define FEC_DESC_CB_MODE_OFFSET    56
+`define FEC_DESC_CB_INDEX_OFFSET   57
+`define FEC_DESC_CRC_OFFSET        59
+`define FEC_DESC_ITER_LIMIT_OFFSET 60
+`define FEC_DESC_EARLY_STOP_OFFSET 62
+`define FEC_DESC_ABSOLUTE_CB_ID_OFFSET 64
+`define FEC_DESC_HARQ_ID_OFFSET    72
+// Phase 5 (ABI v1.1 backward-compatible extension in reserved bytes 80..127)
+`define FEC_DESC_EXT_SCRAM_CINIT_OFFSET 80
+`define FEC_DESC_EXT_SCRAM_OFF_OFFSET   84
+`define FEC_DESC_EXT_SCALE_FP32_OFFSET  88
+`define FEC_DESC_EXT_NVAR0_OFFSET       96
+`define FEC_DESC_EXT_PRECODE_W_OFFSET   80
+
+`define FEC_OP_LDPC_ENCODE  8'd1
+`define FEC_OP_LDPC_DECODE  8'd2
+`define FEC_OP_PDSCH_PRECODE 8'd3
+`define FEC_OP_PUSCH_RX_FE  8'd4
+`define FEC_CRC_NONE 8'd0
+`define FEC_CRC_ATTACH_24B 8'd1
+`define FEC_CRC_CHECK_24B 8'd2
+`define FEC_CRC_DROP_24B 8'd4
+`define FEC_CB_MODE_TB 8'd0
+`define FEC_CB_MODE_CB 8'd1
+`define FEC_STATUS_OK 8'd0
+`define FEC_STATUS_INVALID 8'd1
+`define FEC_STATUS_UNSUPPORTED 8'd2
+`define FEC_STATUS_TIMEOUT 8'd3
+`define FEC_STATUS_CANCELLED 8'd4
+`define FEC_STATUS_RESET 8'd5
+`define FEC_STATUS_DECODE_FAILED 8'd6
+`define FEC_FLAG_HARQ_COMBINE_IN    8'h01
+`define FEC_FLAG_HARQ_CONTEXT_CLEAR 8'h02
+`define FEC_FLAG_DL_SCRAM_MOD       8'h04
+`define FEC_FLAG_UL_BYPASS_EQ       8'h08
+`define FEC_FLAG_UL_DO_EQ           8'h10
+`define FEC_FLAG_UL_DO_DMRS_CE      8'h20
+
+// Completion fields: magic 0, version 4, status 6, cookie 8, output 16,
+// CRC 20, actual iterations 21, error code 23, ASCII error text 25..56.
+`define FEC_COMP_MAGIC_OFFSET 0
+`define FEC_COMP_VERSION_OFFSET 4
+`define FEC_COMP_STATUS_OFFSET 6
+`define FEC_COMP_COOKIE_OFFSET 8
+`define FEC_COMP_OUTPUT_LENGTH_OFFSET 16
+`define FEC_COMP_CRC_RESULT_OFFSET 20
+`define FEC_COMP_ITERATIONS_OFFSET 21
+`define FEC_COMP_ERROR_CODE_OFFSET 23
+`define FEC_COMP_ERROR_MESSAGE_OFFSET 25
+
+`endif

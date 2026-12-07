@@ -1,0 +1,45 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Simulation and build outputs
+build/
+sim_work/
+xsim.dir/
+.Xil/
+*.jou
+*.log
+*.pb
+*.wlf
+transcript
+
+# Quartus Prime Pro generated files & vendor IP outputs
+dni/
+qdb/
+tmp-clearbox/
+output_files/
+*.sof
+*.jic
+*.rbf
+*.pof
+*.qws
+*.sld
+*.sopcinfo
+*.qsys.bak
+hardware/ms1768-a10/pcie_fec/pcie_sys_a.qsys
+hardware/ms1768-a10/pcie_fec/pcie_fec.qsf
+hardware/ms1768-a10/pcie_fec/pcie_sys_*/
+hardware/ms1768-a10/pcie_fec/ip/
+hardware/ms1768-a10/ddr4_harq/*.qsys
+hardware/ms1768-a10/ddr4_harq/ddr4_harq_emif/
+hardware/ms1768-a10/ddr4_harq/ip/
+
+# Compiled C test binaries
+hardware/ms1768-a10/host/a10_fec_dma_test
+hardware/ms1768-a10/host/test_liba10fec
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
